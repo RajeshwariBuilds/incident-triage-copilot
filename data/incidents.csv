@@ -1,0 +1,11 @@
+incident_id,timestamp,service,level,message,expected_type,expected_severity
+INC001,2026-12-28 09:00:00,Database,ERROR,Database connection failed,Database Failure,HIGH
+INC002,2026-12-28 09:10:00,API,ERROR,API request timeout,Service Timeout,MEDIUM
+INC003,2026-12-28 09:20:00,Memory,WARNING,Memory usage elevated,Memory Issue,HIGH
+INC004,2026-12-28 09:30:00,Authentication,ERROR,Login service unavailable,Application Error,MEDIUM
+INC005,2026-12-28 09:40:00,CPU,WARNING,CPU usage elevated,System Warning,LOW
+INC006,2026-12-28 09:50:00,Database,INFO,Database backup completed,Normal Activity,LOW
+INC007,2026-12-28 10:00:00,API,ERROR,Request processing failed,Application Error,MEDIUM
+INC008,2026-12-28 10:10:00,Memory,ERROR,Memory usage critical,Memory Issue,HIGH
+INC009,2026-12-28 10:20:00,Network,WARNING,Network latency increased,System Warning,LOW
+INC010,2026-12-28 10:30:00,API,INFO,Service running normally,Normal Activity,LOW
