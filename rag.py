@@ -53,7 +53,7 @@ def calculate_similarity(query, document):
     )
 
 
-def search_runbooks(query):
+def search_runbooks(query, top_k=2):
     documents = load_runbooks()
 
     if not documents:
@@ -78,27 +78,18 @@ def search_runbooks(query):
         reverse=True
     )
 
-    print("\n===== RAG SEARCH RESULTS =====")
-    print("Search Query:", query)
-    print("Runbooks loaded:", len(documents))
-
-    print("\n===== DEBUG SCORES =====")
-
-    for result in results:
-        print(
-            result["source"],
-            "->",
-            round(result["score"], 4)
-        )
-
-    print("\n===== TOP MATCHING RUNBOOKS =====")
-
-    for result in results[:2]:
-        print("\nSource:", result["source"])
-        print("Similarity Score:", round(result["score"], 4))
-        print("Content:")
-        print(result["content"])
+    return results[:top_k]
 
 
 if __name__ == "__main__":
-    search_runbooks("Database connection failed")
+    query = "Database connection failed"
+
+    results = search_runbooks(query)
+
+    print("\n===== RAG SEARCH RESULTS =====")
+    print("Search Query:", query)
+
+    for result in results:
+        print("\nSource:", result["source"])
+        print("Similarity Score:", round(result["score"], 4))
+        print(result["content"])
