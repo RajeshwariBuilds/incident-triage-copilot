@@ -1,10 +1,23 @@
 
 def analyze_log(incident):
-    message = incident["message"].lower()
-    service = incident["service"].lower()
-    level = incident["level"].upper()
+    required_fields = ["service", "level", "message"]
 
-    if service == "database":
+    for field in required_fields:
+        if field not in incident or not str(incident[field]).strip():
+            raise ValueError(
+                f"Missing or empty required field: {field}"
+            )
+
+    message = str(incident["message"]).lower()
+    service = str(incident["service"]).lower()
+    level = str(incident["level"]).upper()
+
+    # Normal information logs should not be treated as failures
+    if level == "INFO":
+        incident_type = "Normal Activity"
+        severity = "LOW"
+
+    elif service == "database":
         incident_type = "Database Failure"
         severity = "HIGH"
 
