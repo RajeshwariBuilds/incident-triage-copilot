@@ -2,3 +2,7 @@ langgraph
 mcp<2
 fastapi
 uvicorn
+streamlit
+pandas
+plotly
+requests
